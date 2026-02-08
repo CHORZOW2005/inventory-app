@@ -1,0 +1,19 @@
+<ActionBar title="Add Product">
+  <NavigationButton text="Back" android.systemIcon="ic_menu_back" (tap)="back()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout padding="16" spacing="12">
+    <Label text="Title"></Label>
+    <TextField [(ngModel)]="title" hint="Например: iPhone 15"></TextField>
+
+    <Label text="Description"></Label>
+    <TextField [(ngModel)]="description" hint="Короткое описание"></TextField>
+
+    <Label text="Code"></Label>
+    <TextField [(ngModel)]="code" hint="Например: 123456"></TextField>
+
+    <Button text="Save" [isEnabled]="!saving" (tap)="save()"></Button>
+    <Label *ngIf="saving" text="Saving..."></Label>
+  </StackLayout>
+</ScrollView>

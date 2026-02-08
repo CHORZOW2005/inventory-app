@@ -1,0 +1,33 @@
+<ActionBar title="Products">
+  <!-- На Android текст часто не показывается, поэтому делаем иконку -->
+  <ActionItem
+    android.systemIcon="ic_menu_add"
+    android.position="actionBar"
+    (tap)="goAdd()">
+  </ActionItem>
+</ActionBar>
+
+<StackLayout padding="16">
+  <!-- Доп. страховка: если вдруг ActionBar не покажет, кнопка будет в экране -->
+  <Button text="➕ Add Product" marginBottom="12" (tap)="goAdd()"></Button>
+
+  <Label [text]="'Loading: ' + loading"></Label>
+  <Label [text]="'Count: ' + (products ? products.length : 0)"></Label>
+
+  <Label *ngIf="loading" text="Loading..."></Label>
+
+  <ScrollView *ngIf="!loading" height="100%">
+    <StackLayout>
+      <StackLayout
+        *ngFor="let item of products; let i = index"
+        padding="10"
+        borderBottomWidth="1"
+      >
+        <Label [text]="'#' + (i + 1)"></Label>
+        <Label [text]="item.title" fontSize="18"></Label>
+        <Label [text]="'Code: ' + item.code"></Label>
+        <Label [text]="'Status: ' + item.status"></Label>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</StackLayout>
